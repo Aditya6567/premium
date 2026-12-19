@@ -1,0 +1,182 @@
+/* Erbium Exclusive: styles (public/premium.css)
+   index.html ke <head> mein: <link rel="stylesheet" href="premium.css">
+
+   Themes CSS variables se chalte hain. Tumhari existing CSS mein hardcoded colors hain to unhe
+   var(--bg), var(--card), var(--text), var(--accent) se replace karo (README step 8). */
+
+:root {
+  --bg: #ffffff;
+  --card: #f4f4f8;
+  --text: #1c1c24;
+  --muted: #6d6d7c;
+  --accent: #5b3df5;
+  --accent-text: #ffffff;
+  --gold-1: #f7d774;
+  --gold-2: #d99a1d;
+  --ok: #2f9e6a;
+  --warn: #e8a11c;
+  --hot: #f2661b;
+  --danger: #d93a3f;
+  --radius: 14px;
+}
+
+/* ---------- Themes ---------- */
+[data-theme="dark"] {
+  --bg: #121218; --card: #1d1d27; --text: #f0f0f6; --muted: #9a9aad; --accent: #8e7dff; --accent-text: #0e0e14;
+}
+
+/* Exclusive 1: Doomsday, bujhe hue angaare aur raakh */
+[data-theme="doomsday"] {
+  --bg: #090303; --card: #1b0907; --text: #ffe6da; --muted: #b9806c;
+  --accent: #ff3b1f; --accent-text: #1a0300; --glow: 0 0 22px rgba(255, 59, 31, .45);
+}
+[data-theme="doomsday"] body {
+  background:
+    radial-gradient(900px 420px at 50% 108%, rgba(255, 70, 20, .32), transparent 70%),
+    radial-gradient(500px 300px at 0% 0%, rgba(120, 0, 0, .35), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme="doomsday"] .ex-card, [data-theme="doomsday"] .ex-modal { border: 1px solid rgba(255, 59, 31, .35); }
+
+/* Exclusive 2: Neon Nights */
+[data-theme="neon"] {
+  --bg: #07071a; --card: #101030; --text: #eaf6ff; --muted: #8aa0d6;
+  --accent: #19f5d0; --accent-text: #04201b; --glow: 0 0 20px rgba(25, 245, 208, .35);
+}
+[data-theme="neon"] .ex-card, [data-theme="neon"] .ex-modal { border: 1px solid rgba(25, 245, 208, .3); }
+
+/* Exclusive 3: Midnight Gold */
+[data-theme="midnight"] {
+  --bg: #0b1020; --card: #141b30; --text: #f5efe0; --muted: #a8a28f;
+  --accent: #e2b24a; --accent-text: #1b1300; --glow: 0 0 18px rgba(226, 178, 74, .28);
+}
+[data-theme="midnight"] .ex-card, [data-theme="midnight"] .ex-modal { border: 1px solid rgba(226, 178, 74, .3); }
+
+/* Exclusive 4: Sakura */
+[data-theme="sakura"] {
+  --bg: #fff5f8; --card: #ffe3ec; --text: #3b1d2a; --muted: #99677a;
+  --accent: #d6336c; --accent-text: #ffffff; --glow: 0 0 16px rgba(214, 51, 108, .2);
+}
+
+/* Agar tumhari site ki body/card ke colors yahan se nahi aa rahe, ye lines uncomment karo:
+body { background: var(--bg); color: var(--text); }
+*/
+
+/* ---------- Pro badge ---------- */
+.ex-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1px 8px; margin-left: 6px; border-radius: 999px;
+  font-size: .72em; font-weight: 700; letter-spacing: .02em; vertical-align: middle;
+  color: #3a2600; background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35) inset;
+}
+.ex-badge::before { content: "\2605"; font-size: .9em; }
+.ex-badge-lg { font-size: 1em; padding: 3px 12px; }
+
+/* ---------- Modal ---------- */
+.ex-overlay {
+  position: fixed; inset: 0; z-index: 9999; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(0, 0, 0, .55); padding: env(safe-area-inset-top) 0 0;
+}
+@media (min-width: 640px) { .ex-overlay { align-items: center; } }
+.ex-modal {
+  position: relative; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+  background: var(--bg); color: var(--text); border-radius: 20px 20px 0 0;
+  padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) { .ex-modal { border-radius: 20px; } }
+.ex-modal h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.ex-modal h3 { margin: 12px 0 6px; }
+.ex-close {
+  position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: var(--card); color: var(--text); font-size: 20px; cursor: pointer;
+}
+.ex-muted { color: var(--muted); font-size: .9em; }
+.ex-error { color: var(--danger); }
+p.ex-warn { color: var(--warn); }
+
+/* ---------- Buttons, inputs, cards ---------- */
+.ex-btn {
+  display: inline-block; padding: 11px 16px; margin: 4px 6px 4px 0; border: 1px solid var(--muted);
+  border-radius: var(--radius); background: transparent; color: var(--text); font: inherit; cursor: pointer; text-decoration: none;
+}
+.ex-btn.ex-primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+.ex-btn:focus-visible, .ex-plan:focus-visible, .ex-theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ex-input, .ex-modal input, .ex-card input, .ex-card select {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; margin: 4px 0; border-radius: 10px;
+  border: 1px solid var(--muted); background: var(--card); color: var(--text); font: inherit;
+}
+.ex-card {
+  padding: 14px; margin: 10px 0; border-radius: var(--radius); background: var(--card); color: var(--text);
+  box-shadow: var(--glow, none);
+}
+.ex-perks { padding-left: 18px; margin: 8px 0 14px; line-height: 1.7; }
+
+/* ---------- Plans ---------- */
+.ex-plans { display: flex; gap: 10px; }
+.ex-plan {
+  flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; text-align: center;
+  border: 2px solid var(--accent); border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; cursor: pointer;
+}
+.ex-plan span { font-size: 1.4rem; font-weight: 700; }
+.ex-qr { display: flex; justify-content: center; padding: 12px; background: #fff; border-radius: var(--radius); margin: 10px 0; }
+
+/* ---------- Theme picker ---------- */
+.ex-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ex-theme {
+  display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: var(--radius);
+  border: 2px solid var(--accent); background: var(--bg); color: var(--text); font: inherit; cursor: pointer;
+}
+.ex-sw { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); box-shadow: var(--glow, none); flex: none; }
+
+/* ---------- Scanner ---------- */
+.ex-scanning { padding: 28px 0; text-align: center; position: relative; overflow: hidden; }
+.ex-scanning::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 3px; background: var(--accent);
+  box-shadow: 0 0 14px var(--accent); animation: ex-scan 1.4s ease-in-out infinite alternate;
+}
+@keyframes ex-scan { from { top: 0; } to { top: 100%; } }
+.ex-item { display: grid; grid-template-columns: 1fr 96px; gap: 8px; }
+
+/* ---------- Budget meter ---------- */
+.ex-meter { height: 12px; border-radius: 999px; background: var(--card); overflow: hidden; border: 1px solid rgba(128, 128, 128, .3); }
+.ex-meter-fill { height: 100%; transition: width .4s ease; }
+.ex-green { background: var(--ok); }
+.ex-yellow { background: var(--warn); }
+.ex-red { background: var(--hot); }
+.ex-over { background: var(--danger); }
+.ex-boosted { border: 2px solid var(--gold-2); box-shadow: 0 0 18px rgba(217, 154, 29, .35); }
+
+/* ---------- Reminder card ---------- */
+.ex-reminder { border-left: 5px solid var(--accent); }
+.ex-reminder b { display: block; margin-bottom: 4px; }
+
+/* ---------- Toast ---------- */
+.ex-toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 10000; max-width: 90vw; padding: 12px 18px; border-radius: 12px;
+  background: var(--text); color: var(--bg); box-shadow: 0 6px 24px rgba(0, 0, 0, .3);
+}
+.ex-toast.ex-error { background: var(--danger); color: #fff; }
+.ex-toast.ex-warn { background: var(--warn); color: #231600; }
+
+/* ---------- Wrapped (story cards, swipe) ---------- */
+.ex-wcard { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 16px; border: 0; border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.ex-wcard small { display: block; color: var(--muted); }
+.ex-story { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+.ex-slide {
+  flex: 0 0 100%; scroll-snap-align: center; min-height: 340px; display: flex; flex-direction: column; justify-content: center;
+  padding: 26px; border-radius: 22px; color: #fff; text-align: left;
+}
+.ex-slide small { opacity: .85; font-size: 1rem; margin-bottom: 8px; }
+.ex-slide big { font-size: 2.1rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.ex-slide.s0 { background: linear-gradient(150deg, #3b1f8f, #e0388a); }
+.ex-slide.s1 { background: linear-gradient(150deg, #0f6b5c, #19a974); }
+.ex-slide.s2 { background: linear-gradient(150deg, #b33a00, #ff9d1c); }
+.ex-slide.s3 { background: linear-gradient(150deg, #123a7a, #1ea0ff); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-scanning::after { animation: none; }
+  .ex-meter-fill { transition: none; }
+}
