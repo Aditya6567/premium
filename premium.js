@@ -37,11 +37,22 @@ const IST = 5.5 * 3600 * 1000;
 
 /* ---------- 2. LOGIN: yahan apna auth jodo ---------- */
 async function getUser(request, env) {
-  // TODO: apne login system se user nikalo aur { id } return karo, nahi mila to null.
-  // Example (JWT): const token = request.headers.get('Authorization')?.slice(7);
-  //                const payload = await verifyJwt(token, env.JWT_SECRET);
-  //                return payload ? { id: payload.sub } : null;
-  return null;
+  const auth = request.headers.get('Authorization') || '';
+  const idToken = auth.startsWith('Bearer ') ? auth.slice(7) : null;
+  if (!idToken) return null;
+
+  const res = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${env.FIREBASE_API_KEY}`,
+    {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ idToken }),
+    }
+  );
+  if (!res.ok) return null;
+  const data = await res.json();
+  const user = data.users?.[0];
+  return user ? { id: user.localId } : null;
 }
 const isAdmin = (env, id) => (env.ADMIN_USER_IDS || '').split(',').map((s) => s.trim()).includes(String(id));
 
