@@ -1,0 +1,37 @@
+import { handlePremium, scheduled as premiumScheduled } from './premium.js';
+
+const ALLOWED_ORIGINS = [
+  'https://erbium.info',
+  'https://www.erbium.info',
+  'http://localhost:3000',
+  'http://127.0.0.1:5500',
+];
+
+function corsHeaders(request) {
+  const origin = request.headers.get('Origin') || '';
+  const allow = ALLOWED_ORIGINS.includes(origin) ? origin : 'https://erbium.info';
+  return {
+    'Access-Control-Allow-Origin': allow,
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  };
+}
+
+export default {
+  async fetch(request, env) {
+    const cors = corsHeaders(request);
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: cors });
+    }
+
+    const res = (await handlePremium(request, env)) || new Response('Not found', { status: 404 });
+    const headers = new Headers(res.headers);
+    Object.entries(cors).forEach(([k, v]) => headers.set(k, v));
+    return new Response(res.body, { status: res.status, headers });
+  },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(premiumScheduled(event, env));
+  },
+};
